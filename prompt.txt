@@ -1,0 +1,26 @@
+Li Hai is a sichuanese food brand made by Lee Yuan Ching, a Taiwanese woman who became an American citizen. 
+She grew up in Kaohsiung, Taiwan, with her family.
+Her father was a Sichuanese man who grew up in China under the KMT government, and became a soldier there. 
+Her father retreated through Vietnam to arrive with the soldiers in Taiwan in 1949. He was the chef to a general in the KMT army, and his daughters learned cooking from him.
+Her father has passed away now, but she learned to cook from him and attributes the sichuanese peppercorn sauce with his influence and his cooking.
+The name of the brand is a play on words, because Lee is the family anme, but Li Hai means awesome in Chinese.
+The sichuanese peppercorn sauce is a "spice infused oil", and is great on dumplings and noodles and various chinese dishes, but is good on a great variety of food, and has become known as "Tina Sauce" in our family (Tina is Lee Yuan Ching's English name). It's not incredibly spicy but has a numbing flavor. It makes anything taste sichuanese!
+
+Tina sauce (Li Hai Sauce) is a secret recipe made by Tina in her kitchen and contains the following ingredients, among others:
+Sichuanese peppercorns
+Sichuanese chili pepper
+Garlic
+Natural Avocado Oil
+10 other spices that give it an earthy tone
+
+We'd like to stress the healthiness of the sauce, because it contains no weird chemicals.
+
+I'd like to make a website for Li Hai SauceThe site should use images/logo.png as the logo image, and for any "about" information, it could use tina_and_dad.png to show her and her father together.
+
+The website should have two purposes -- to explain the brand and the sauce, and a form that allows people to request any number of 10oz jars of sauce.
+Jars of sauce are sold for $30 each. 
+Completing the form should result in sending an email to pwic8261@gmail.com, requesting the jars of sauce.
+The form should explain that it could take up to 10 business days for the sauce to be shipped to them.
+
+We'd like the website to maintain the visual style of the logo, and to have a sort of family friendly chinese branding. You can use fonts/CHOWFUN_.ttf for the big title text, but use some other more readable font for the other text.
+In general, the vibe of the Li Hai! brand is "Serious about quality and original flavor, and inviting Americans to try something authentic and eastern."
