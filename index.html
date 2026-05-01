@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Li Hai! Sauce — Authentic Sichuanese Flavor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'Chowfun';
+            src: url('fonts/CHOWFUN_.TTF') format('truetype');
+        }
+
+        :root {
+            --red: #E82527;
+            --dark-red: #A81A1C;
+            --black: #1A1A1A;
+            --cream: #FFF8F0;
+            --gold: #C9963A;
+            --light-gold: #F5D878;
+            --text: #2A2A2A;
+            --muted: #666;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Nunito', sans-serif; color: var(--text); background: #fff; line-height: 1.6; }
+
+        /* ── HEADER ──────────────────────────────────────── */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #fff;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+            padding: 0.75rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-logo { height: 58px; width: auto; }
+
+        nav { display: flex; gap: 2rem; align-items: center; }
+
+        nav a {
+            text-decoration: none;
+            color: var(--black);
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+            padding-bottom: 2px;
+            border-bottom: 2px solid transparent;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        nav a:hover { color: var(--red); border-bottom-color: var(--red); }
+
+        .nav-cta {
+            background: var(--red) !important;
+            color: #fff !important;
+            padding: 0.5rem 1.3rem;
+            border-radius: 4px;
+            border-bottom: none !important;
+        }
+
+        .nav-cta:hover { background: var(--dark-red) !important; }
+
+        /* ── HERO ──────────────────────────────────────── */
+        .hero {
+            background: linear-gradient(155deg, #110101 0%, #3B0909 45%, #7A1111 100%);
+            color: #fff;
+            padding: 6rem 2rem 5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before, .hero::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(232, 37, 39, 0.12);
+            pointer-events: none;
+        }
+        .hero::before { width: 700px; height: 700px; top: -280px; left: -200px; }
+        .hero::after  { width: 500px; height: 500px; bottom: -220px; right: -150px; }
+
+        .hero-logo {
+            width: 300px;
+            max-width: 80%;
+            margin-bottom: 2rem;
+            filter: drop-shadow(0 6px 24px rgba(0,0,0,0.6));
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-tagline {
+            font-size: 1.45rem;
+            font-weight: 300;
+            color: rgba(255,255,255,0.92);
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-sub {
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.55);
+            margin-bottom: 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background: var(--red);
+            color: #fff;
+            text-decoration: none;
+            padding: 1rem 2.8rem;
+            border-radius: 4px;
+            font-weight: 800;
+            font-size: 1.05rem;
+            letter-spacing: 0.8px;
+            transition: all 0.2s;
+            box-shadow: 0 4px 18px rgba(232,37,39,0.45);
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-btn:hover { background: var(--dark-red); transform: translateY(-2px); box-shadow: 0 7px 22px rgba(232,37,39,0.5); }
+
+        /* ── SECTION COMMONS ──────────────────────────── */
+        .section { padding: 5rem 2rem; }
+
+        .section-inner { max-width: 900px; margin: 0 auto; }
+
+        .section-title {
+            font-family: 'Chowfun', serif;
+            font-size: 2.5rem;
+            color: var(--red);
+            text-align: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-rule { width: 60px; height: 3px; background: var(--gold); margin: 0 auto 3rem; }
+
+        /* ── SAUCE ──────────────────────────────────────── */
+        .sauce-section { background: var(--cream); }
+
+        .sauce-body {
+            font-size: 1.15rem;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 1.5rem;
+            line-height: 1.9;
+            color: var(--text);
+        }
+
+        .sauce-body em {
+            color: var(--red);
+            font-style: normal;
+            font-weight: 700;
+        }
+
+        .sauce-callout {
+            background: #fff;
+            border-left: 4px solid var(--red);
+            padding: 1.3rem 1.8rem;
+            border-radius: 0 8px 8px 0;
+            max-width: 580px;
+            margin: 2rem auto 0;
+            font-size: 1.05rem;
+            color: var(--muted);
+            font-style: italic;
+        }
+
+        /* ── CLEAN STRIP ──────────────────────────────── */
+        .clean-strip {
+            background: var(--black);
+            color: #fff;
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+
+        .clean-strip h3 {
+            font-family: 'Chowfun', serif;
+            font-size: 1.7rem;
+            color: var(--light-gold);
+            margin-bottom: 0.6rem;
+        }
+
+        .clean-strip p {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.7);
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        /* ── INGREDIENTS ──────────────────────────────── */
+        .ingredients-section { background: #fff; }
+
+        .ingredients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+            gap: 1.4rem;
+            margin-bottom: 2rem;
+        }
+
+        .ingredient-card {
+            border: 2px solid #F0E0D0;
+            border-radius: 10px;
+            padding: 1.75rem 1rem;
+            text-align: center;
+            transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+        }
+
+        .ingredient-card:hover {
+            border-color: var(--red);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(232,37,39,0.1);
+        }
+
+        .ingredient-icon { font-size: 2rem; margin-bottom: 0.7rem; display: block; }
+
+        .ingredient-name {
+            font-family: 'Chowfun', serif;
+            color: var(--red);
+            font-size: 1rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .ingredient-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+        .no-chems {
+            text-align: center;
+            padding: 1.1rem 1.5rem;
+            background: #F5FDF0;
+            border: 2px solid #7CB836;
+            border-radius: 8px;
+            color: #3E7A10;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        /* ── STORY ──────────────────────────────────────── */
+        .story-section { background: var(--black); color: #fff; }
+        .story-section .section-title { color: var(--light-gold); }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .story-photo {
+            width: 100%;
+            border-radius: 10px;
+            border: 3px solid var(--gold);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+        }
+
+        .story-text h3 {
+            font-family: 'Chowfun', serif;
+            font-size: 1.75rem;
+            color: var(--light-gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .story-text p {
+            font-size: 1rem;
+            line-height: 1.85;
+            color: rgba(255,255,255,0.78);
+            margin-bottom: 1.1rem;
+        }
+
+        .story-text em { color: var(--light-gold); font-style: italic; }
+
+        /* ── ORDER ──────────────────────────────────────── */
+        .order-section { background: var(--cream); }
+
+        .order-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 3rem;
+            max-width: 580px;
+            margin: 0 auto;
+            box-shadow: 0 4px 40px rgba(0,0,0,0.08);
+            border-top: 5px solid var(--red);
+        }
+
+        .order-intro {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 1rem;
+            color: var(--muted);
+            line-height: 1.75;
+        }
+
+        .order-intro strong { color: var(--text); }
+
+        .form-group { margin-bottom: 1.35rem; }
+
+        label {
+            display: block;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.35rem;
+            color: var(--text);
+        }
+
+        .opt { font-weight: 400; color: var(--muted); }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #E8D8C8;
+            border-radius: 6px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1rem;
+            color: var(--text);
+            transition: border-color 0.2s;
+            background: #fff;
+        }
+
+        input:focus, textarea:focus { outline: none; border-color: var(--red); }
+        textarea { resize: vertical; }
+
+        .price-box {
+            background: var(--cream);
+            border: 2px solid var(--gold);
+            border-radius: 8px;
+            padding: 1.2rem;
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+
+        .price-label {
+            font-size: 0.78rem;
+            color: var(--muted);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.25rem;
+        }
+
+        .price-total {
+            font-family: 'Chowfun', serif;
+            font-size: 2.4rem;
+            color: var(--red);
+            line-height: 1.1;
+        }
+
+        .price-sub { font-size: 0.78rem; color: var(--muted); margin-top: 0.25rem; }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--red);
+            color: #fff;
+            border: none;
+            padding: 1.1rem;
+            font-family: 'Chowfun', serif;
+            font-size: 1.35rem;
+            letter-spacing: 1px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 0.5rem;
+        }
+
+        .submit-btn:hover { background: var(--dark-red); transform: translateY(-2px); box-shadow: 0 5px 18px rgba(232,37,39,0.3); }
+
+        .form-note {
+            text-align: center;
+            font-size: 0.83rem;
+            color: var(--muted);
+            margin-top: 1.2rem;
+            line-height: 1.65;
+        }
+
+        /* ── FOOTER ──────────────────────────────────────── */
+        footer {
+            background: var(--black);
+            color: rgba(255,255,255,0.45);
+            text-align: center;
+            padding: 2.5rem 2rem;
+        }
+
+        .footer-brand {
+            font-family: 'Chowfun', serif;
+            font-size: 1.6rem;
+            color: rgba(255,255,255,0.65);
+            margin-bottom: 0.4rem;
+        }
+
+        footer p { font-size: 0.85rem; margin-top: 0.3rem; }
+
+        /* ── RESPONSIVE ──────────────────────────────────── */
+        @media (max-width: 720px) {
+            .story-grid { grid-template-columns: 1fr; }
+            nav a:not(.nav-cta) { display: none; }
+            .section-title { font-size: 2rem; }
+            .hero-tagline { font-size: 1.1rem; }
+            .hero-logo { width: 230px; }
+            .order-card { padding: 2rem 1.5rem; }
+            .ingredients-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ══ HEADER ════════════════════════════════════════════════ -->
+<header>
+    <img src="images/logo.png" alt="Li Hai! Sauce" class="header-logo">
+    <nav>
+        <a href="#sauce">The Sauce</a>
+        <a href="#story">Our Story</a>
+        <a href="#order" class="nav-cta">Order Now</a>
+    </nav>
+</header>
+
+<!-- ══ HERO ══════════════════════════════════════════════════ -->
+<section class="hero">
+    <img src="images/logo.png" alt="Li Hai! Sauce" class="hero-logo">
+    <p class="hero-tagline">Authentic Sichuanese flavor — made with family, love, and tradition.</p>
+    <p class="hero-sub">A secret recipe, passed from a KMT chef's kitchen to yours.</p>
+    <a href="#order" class="hero-btn">Order a Jar &mdash; $30</a>
+</section>
+
+<!-- ══ THE SAUCE ══════════════════════════════════════════════ -->
+<section id="sauce" class="section sauce-section">
+    <div class="section-inner">
+        <h2 class="section-title">The Sauce</h2>
+        <div class="section-rule"></div>
+
+        <p class="sauce-body">
+            Li Hai Sauce is a <em>Sichuanese peppercorn spice-infused oil</em> — hand-crafted in small batches from a closely held family recipe. It brings bold, earthy, and mouth-tingling flavor to anything it touches.
+        </p>
+        <p class="sauce-body">
+            Known as <em>"Tina Sauce"</em> by those lucky enough to have tasted it, it works magic on dumplings, noodles, rice, stir-fries — or honestly, anything that deserves something special. It's not about heat for the sake of heat. It's about that unmistakable <em>málà</em>: a warm, gentle numbness that's deeply and authentically Sichuanese.
+        </p>
+
+        <div class="sauce-callout">
+            One jar on your shelf changes how you cook. Your dumplings will never be the same.
+        </div>
+    </div>
+</section>
+
+<!-- ══ CLEAN INGREDIENTS STRIP ════════════════════════════════ -->
+<div class="clean-strip">
+    <h3>Clean Ingredients. Nothing Else.</h3>
+    <p>No preservatives. No artificial flavors. No weird chemicals. Just real spices, real garlic, and real avocado oil — the way food is supposed to be made.</p>
+</div>
+
+<!-- ══ INGREDIENTS ════════════════════════════════════════════ -->
+<section class="section ingredients-section">
+    <div class="section-inner">
+        <h2 class="section-title">What's Inside</h2>
+        <div class="section-rule"></div>
+        <div class="ingredients-grid">
+            <div class="ingredient-card">
+                <span class="ingredient-icon">🌶️</span>
+                <div class="ingredient-name">Sichuanese Peppercorn</div>
+                <p class="ingredient-desc">The soul of the sauce — delivering that signature warm, citrusy numbness</p>
+            </div>
+            <div class="ingredient-card">
+                <span class="ingredient-icon">🔥</span>
+                <div class="ingredient-name">Sichuanese Chili</div>
+                <p class="ingredient-desc">Authentic dried chilies for depth and gentle heat that doesn't overwhelm</p>
+            </div>
+            <div class="ingredient-card">
+                <span class="ingredient-icon">🧄</span>
+                <div class="ingredient-name">Fresh Garlic</div>
+                <p class="ingredient-desc">Rich, fragrant garlic that grounds the whole sauce in savory goodness</p>
+            </div>
+            <div class="ingredient-card">
+                <span class="ingredient-icon">🫒</span>
+                <div class="ingredient-name">Natural Avocado Oil</div>
+                <p class="ingredient-desc">A clean, healthy base with no seed oils and no shortcuts</p>
+            </div>
+            <div class="ingredient-card">
+                <span class="ingredient-icon">✨</span>
+                <div class="ingredient-name">10 Secret Spices</div>
+                <p class="ingredient-desc">A carefully kept family blend that gives the sauce its earthy, layered depth</p>
+            </div>
+        </div>
+        <div class="no-chems">
+            ✓ &nbsp;No artificial preservatives &nbsp;·&nbsp; No artificial flavors &nbsp;·&nbsp; No additives
+        </div>
+    </div>
+</section>
+
+<!-- ══ STORY ══════════════════════════════════════════════════ -->
+<section id="story" class="section story-section">
+    <div class="section-inner">
+        <h2 class="section-title">A Family Tradition</h2>
+        <div class="section-rule" style="background: var(--dark-red);"></div>
+        <div class="story-grid">
+            <div>
+                <img src="images/tina_and_dad.png" alt="Tina and her father" class="story-photo">
+            </div>
+            <div class="story-text">
+                <h3>From Sichuan to Your Table</h3>
+                <p>Li Hai Sauce begins with a father — a Sichuanese man who served as personal chef to a KMT general. He carried the rich culinary traditions of Sichuan Province through Vietnam and across the sea to Taiwan in 1949.</p>
+                <p>His daughter Lee Yuan Ching — Tina — grew up in Kaohsiung learning her father's craft. Not just his recipes, but his philosophy: use real ingredients, take your time, and never compromise on flavor.</p>
+                <p>When Tina came to America, she brought that tradition with her. The sauce she makes today is an homage to her father, to her childhood, and to cooking that refuses to cut corners.</p>
+                <p><em>Li Hai</em> means "awesome" in Chinese. It is also the family name. Both fit perfectly.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ ORDER ══════════════════════════════════════════════════ -->
+<section id="order" class="section order-section">
+    <div class="section-inner">
+        <h2 class="section-title">Order Your Jar</h2>
+        <div class="section-rule"></div>
+        <div class="order-card">
+            <p class="order-intro">
+                Each <strong>10oz jar is $30</strong>. Tina makes every batch by hand in small quantities. Please allow up to <strong>10 business days</strong> for your order to ship. After you submit, Tina will follow up by email to confirm your order and arrange payment.
+            </p>
+
+            <!--
+                This form uses FormSubmit (formsubmit.co) to send order emails.
+                The FIRST submission will trigger a one-time activation email to pwic8261@gmail.com.
+                Click "Activate Form" in that email and all future submissions will be forwarded automatically.
+            -->
+            <form action="https://formsubmit.co/pwic8261@gmail.com" method="POST">
+                <input type="hidden" name="_subject" value="New Li Hai! Sauce Order">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_autoresponse" value="Thank you for your Li Hai! Sauce order! Tina will be in touch soon to confirm your order and arrange payment. Please allow up to 10 business days for shipping. — Li Hai! Sauce">
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="Name" required placeholder="Your full name">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="Email" required placeholder="your@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number <span class="opt">(optional)</span></label>
+                    <input type="tel" id="phone" name="Phone" placeholder="(555) 555-5555">
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Shipping Address</label>
+                    <textarea id="address" name="Shipping Address" required rows="3"
+                        placeholder="Street address&#10;City, State, ZIP Code"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="quantity">Number of Jars &mdash; $30 each</label>
+                    <input type="number" id="quantity" name="Number of Jars" min="1" value="1" required
+                        oninput="updateTotal(this.value)">
+                </div>
+
+                <div class="price-box">
+                    <div class="price-label">Order Total</div>
+                    <div class="price-total" id="price-total">$30</div>
+                    <div class="price-sub">Shipping will be confirmed by Tina after your order</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Notes <span class="opt">(optional)</span></label>
+                    <textarea id="notes" name="Notes" rows="2"
+                        placeholder="Any special requests or questions?"></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Place My Order &rarr;</button>
+                <p class="form-note">
+                    After submitting you will receive a confirmation email. Tina will reach out to arrange payment and confirm shipping details. Please allow up to 10 business days for delivery.
+                </p>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ══ FOOTER ══════════════════════════════════════════════════ -->
+<footer>
+    <div class="footer-brand">Li Hai! Sauce</div>
+    <p>Authentic Sichuanese flavor — made with love, family, and tradition.</p>
+    <p style="margin-top: 0.8rem;">&copy; 2025 Li Hai Sauce. All rights reserved.</p>
+</footer>
+
+<script>
+    function updateTotal(val) {
+        const n = Math.max(1, parseInt(val) || 1);
+        document.getElementById('price-total').textContent = '$' + (n * 30);
+    }
+</script>
+
+</body>
+</html>
